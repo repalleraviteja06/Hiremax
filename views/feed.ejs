@@ -1,0 +1,64 @@
+<%- include('partials/header') %>
+
+<section class="stories-bar">
+  <a class="story-chip" href="/feed/u/<%= user.username %>">Your Story</a>
+  <span class="story-chip">friends_1</span>
+  <span class="story-chip">friends_2</span>
+  <span class="story-chip">friends_3</span>
+</section>
+
+<section class="feed-wrap">
+  <% posts.forEach(post => { 
+    const liked = post.likes.some(id => String(id) === String(user._id));
+  %>
+    <article class="ig-post">
+      <div class="ig-post-head">
+        <a href="/feed/u/<%= post.author.username %>" class="user-link">@<%= post.author.username %></a>
+        <% if (String(post.author._id) === String(user._id)) { %>
+          <div class="owner-actions">
+            <a href="/posts/<%= post._id %>/edit">Edit</a>
+            <form action="/posts/<%= post._id %>?_method=DELETE" method="post" class="inline-form">
+              <button type="submit" class="link-danger">Delete</button>
+            </form>
+          </div>
+        <% } %>
+      </div>
+
+      <img src="<%= post.imageUrl %>" alt="post image" class="ig-photo" />
+
+      <div class="ig-actions">
+        <form action="/posts/<%= post._id %>/like" method="post" class="inline-form">
+          <button type="submit" class="icon-btn"><%= liked ? '?' : '?' %> Like</button>
+        </form>
+        <span class="muted"><%= post.likes.length %> likes</span>
+      </div>
+
+      <div class="ig-body">
+        <p><strong><%= post.author.username %></strong> <%= post.caption %></p>
+
+        <div class="comments-block">
+          <% post.comments.slice(-3).forEach(c => { %>
+            <p><strong><%= c.user?.username || 'user' %></strong> <%= c.text %></p>
+          <% }) %>
+        </div>
+
+        <form action="/posts/<%= post._id %>/comments" method="post" class="comment-form">
+          <input type="text" name="comment" placeholder="Add a comment..." maxlength="220" />
+          <button type="submit" class="post-link">Post</button>
+        </form>
+      </div>
+    </article>
+  <% }) %>
+</section>
+
+<section class="pagination">
+  <% if (page > 1) { %>
+    <a href="/feed?page=<%= page - 1 %>">Previous</a>
+  <% } %>
+  <span>Page <%= page %> of <%= totalPages %></span>
+  <% if (page < totalPages) { %>
+    <a href="/feed?page=<%= page + 1 %>">Next</a>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

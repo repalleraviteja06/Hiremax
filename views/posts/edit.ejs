@@ -1,0 +1,12 @@
+<%- include('../partials/header') %>
+
+<section class="auth-card">
+  <h2>Edit Post</h2>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <form action="/posts/<%= post._id %>?_method=PUT" method="post" class="stack">
+    <textarea name="caption" required><%= post.caption %></textarea>
+    <button type="submit">Update</button>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

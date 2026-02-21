@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+
+<section class="auth-card">
+  <h2>New Post</h2>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <form action="/posts" method="post" enctype="multipart/form-data" class="stack">
+    <input type="file" name="image" accept="image/*" required />
+    <textarea name="caption" placeholder="Write caption" required></textarea>
+    <button type="submit">Share</button>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

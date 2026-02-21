@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+
+<section class="auth-split">
+  <div class="auth-visual">
+    <div class="phone-shell">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="story-dots">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="mock-post"></div>
+        <div class="mock-lines">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-screen">
+    <div class="auth-card ig-login-card">
+      <h1 class="ig-logo"><span class="ig-icon" aria-hidden="true"></span><span class="ig-text">Hiremax</span></h1>
+      <% if (error) { %><p class="error"><%= error %></p><% } %>
+      <form action="/signup" method="post" class="stack">
+        <input type="text" name="username" placeholder="Username" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="password" name="password" placeholder="Password" required />
+        <button type="submit" class="btn-primary">Sign up</button>
+      </form>
+    </div>
+
+    <div class="auth-switch">
+      <p>Have an account? <a href="/login">Log in</a></p>
+      <div class="auth-links-row">
+        <a href="/">Home</a>
+        <a href="/login">Login</a>
+        <a href="/signup">Signup</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

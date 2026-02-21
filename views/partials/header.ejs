@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hiremax</title>
+    <link rel="stylesheet" href="/public/css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/" class="brand ig-logo-nav">
+          <span class="ig-icon" aria-hidden="true"></span>
+          <span class="ig-text">Hiremax</span>
+        </a>
+        <nav class="top-nav <%= user ? 'top-nav-auth' : '' %>">
+          <% if (user) { %>
+            <a href="/feed" class="nav-pill">Home</a>
+            <a href="/feed/u/<%= user.username %>" class="nav-pill">Profile</a>
+            <a href="/posts/new" class="nav-pill nav-pill-primary">Create</a>
+            <form action="/logout" method="post" class="inline-form">
+              <button type="submit" class="nav-pill nav-pill-danger">Logout</button>
+            </form>
+          <% } else { %>
+            <a href="/" class="nav-link">Home</a>
+            <a href="/login" class="nav-link">Login</a>
+            <a href="/signup" class="nav-link nav-link-primary">Signup</a>
+          <% } %>
+        </nav>
+      </div>
+    </header>
+    <main class="container">

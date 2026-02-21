@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+
+<section class="profile-head">
+  <div class="avatar"><%= profileUsername.charAt(0).toUpperCase() %></div>
+  <div>
+    <h2>@<%= profileUsername %></h2>
+    <p class="muted"><%= posts.length %> posts on this page</p>
+  </div>
+</section>
+
+<section class="profile-grid">
+  <% posts.forEach(post => { %>
+    <article class="profile-tile">
+      <img src="<%= post.imageUrl %>" alt="post image" />
+      <div class="tile-cap"><%= post.caption %></div>
+    </article>
+  <% }) %>
+</section>
+
+<section class="pagination">
+  <% if (page > 1) { %>
+    <a href="/feed/u/<%= profileUsername %>?page=<%= page - 1 %>">Previous</a>
+  <% } %>
+  <span>Page <%= page %> of <%= totalPages %></span>
+  <% if (page < totalPages) { %>
+    <a href="/feed/u/<%= profileUsername %>?page=<%= page + 1 %>">Next</a>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>
